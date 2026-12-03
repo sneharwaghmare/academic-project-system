@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+backend/node_modules/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Build files
+dist/
+build/
+
+# Logs
+*.log
+npm-debug.log*
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Private uploaded documents
+backend/uploads/documents/*
+!backend/uploads/documents/.gitkeep
+
+# Private payment screenshots
+backend/uploads/payments/*
+!backend/uploads/payments/.gitkeep
+
+# Local duplicate project copy
+/academic-project-system/
+
+# Personal UPI QR image
+/upi-9158313921-ybl.png

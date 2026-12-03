@@ -1,0 +1,16 @@
+{
+  "name": "academic-project-system",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "database:check": "node scripts/check-database.js",
+    "database:setup": "node scripts/setup-database.js",
+    "database:seed": "node backend/database/seed.js",
+    "predev": "npm run database:setup",
+    "dev": "node scripts/run-dev.js",
+    "start": "npm run dev"
+  },
+  "devDependencies": {
+    "vite": "^8.4.1"
+  }
+}

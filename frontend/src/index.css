@@ -1,0 +1,262 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-800 antialiased selection:bg-blue-500 selection:text-white;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  }
+
+  input, select, textarea {
+    @apply transition-all duration-150;
+  }
+}
+
+@layer components {
+  /* Enterprise Glassmorphism Cards */
+  .glass-card {
+    @apply bg-white/85 backdrop-blur-md border border-slate-200/80 shadow-sm hover:shadow-md transition-all duration-200;
+  }
+
+  .glass-card-hover {
+    @apply hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-glass-hover;
+  }
+
+  .glass-panel-dark {
+    @apply bg-slate-950/80 backdrop-blur-xl border border-slate-800/80 text-white;
+  }
+
+  /* Form Elements */
+  .input-modern {
+    @apply w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-slate-800 text-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all shadow-sm;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white text-sm font-semibold rounded-xl shadow-sm hover:shadow-md hover:shadow-blue-500/20 active:scale-[0.98] transition-all;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-white hover:bg-slate-50 text-slate-700 hover:text-slate-900 text-sm font-semibold rounded-xl border border-slate-200 shadow-sm active:scale-[0.98] transition-all;
+  }
+
+  /* Subtle Gradient Headers */
+  .gradient-text-blue {
+    @apply bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 bg-clip-text text-transparent;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f8fafc;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+@keyframes project-offer-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.project-offer-marquee__track {
+  animation: project-offer-marquee 22s linear infinite;
+  will-change: transform;
+}
+
+.project-offer-marquee__track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes milestone-orbit-spin {
+  from {
+    transform: translate(-50%, -50%) rotateY(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotateY(360deg);
+  }
+}
+
+.milestone-orbit__viewport {
+  height: 340px;
+  overflow: hidden;
+  perspective: 1200px;
+  position: relative;
+}
+
+.milestone-orbit__ring {
+  height: 0;
+  left: 50%;
+  position: absolute;
+  top: 50%;
+  transform-style: preserve-3d;
+  width: 0;
+  animation: milestone-orbit-spin 42s linear infinite;
+}
+
+.milestone-orbit__viewport:hover .milestone-orbit__ring,
+.milestone-orbit__viewport:focus .milestone-orbit__ring {
+  animation-play-state: paused;
+}
+
+.milestone-orbit__card {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  align-items: center;
+  border: 2px solid rgba(255, 255, 255, 0.92);
+  border-radius: 18px;
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.12), 0 14px 28px rgba(30, 41, 59, 0.18);
+  display: flex;
+  flex-direction: column;
+  height: 112px;
+  justify-content: center;
+  left: -75px;
+  overflow: hidden;
+  position: absolute;
+  text-align: center;
+  top: -56px;
+  transform: rotateY(var(--milestone-angle)) translateZ(300px);
+  transform-style: preserve-3d;
+  width: 150px;
+}
+
+.milestone-orbit__card:nth-child(12n + 1) {
+  background: linear-gradient(135deg, #087c91 0%, #10b9c3 48%, #056a7c 100%);
+}
+
+.milestone-orbit__card:nth-child(12n + 2) {
+  background: linear-gradient(135deg, #9913b5 0%, #e11484 48%, #9e1f93 100%);
+}
+
+.milestone-orbit__card:nth-child(12n + 3) {
+  background: linear-gradient(135deg, #e85a16 0%, #f59a17 52%, #b74812 100%);
+}
+
+.milestone-orbit__card:nth-child(12n + 4) {
+  background: linear-gradient(135deg, #2352cc 0%, #5f4ed1 52%, #31268f 100%);
+}
+
+.milestone-orbit__card:nth-child(12n + 5) {
+  background: linear-gradient(135deg, #31208a 0%, #5550e1 52%, #21166f 100%);
+}
+
+.milestone-orbit__card:nth-child(12n + 6) {
+  background: linear-gradient(135deg, #087d94 0%, #13a7b7 52%, #075e73 100%);
+}
+
+.milestone-orbit__card:nth-child(12n + 7) {
+  background: linear-gradient(135deg, #c22a91 0%, #ef4d8a 52%, #8d1e79 100%);
+}
+
+.milestone-orbit__card:nth-child(12n + 8) {
+  background: linear-gradient(135deg, #087b91 0%, #35b5b1 52%, #08715f 100%);
+}
+
+.milestone-orbit__card:nth-child(12n + 9) {
+  background: linear-gradient(135deg, #d66a12 0%, #f6a11a 52%, #b84c12 100%);
+}
+
+.milestone-orbit__card:nth-child(12n + 10) {
+  background: linear-gradient(135deg, #5030ba 0%, #7c55d8 52%, #352184 100%);
+}
+
+.milestone-orbit__card:nth-child(12n + 11) {
+  background: linear-gradient(135deg, #1760a6 0%, #2c94be 52%, #164b7e 100%);
+}
+
+.milestone-orbit__card:nth-child(12n + 12) {
+  background: linear-gradient(135deg, #08785d 0%, #16ad78 52%, #07634d 100%);
+}
+
+.milestone-orbit__number {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  margin-bottom: 5px;
+}
+
+.milestone-orbit__icon {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 9999px;
+  display: flex;
+  font-size: 19px;
+  height: 34px;
+  justify-content: center;
+  margin-bottom: 6px;
+  width: 34px;
+}
+
+.milestone-orbit__title {
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 15px;
+  max-width: 126px;
+  text-shadow: 0 1px 2px rgba(15, 23, 42, 0.28);
+}
+
+@media (max-width: 640px) {
+  .milestone-orbit__viewport {
+    height: 290px;
+  }
+
+  .milestone-orbit__card {
+    height: 112px;
+    left: -68px;
+    top: -56px;
+    transform: rotateY(var(--milestone-angle)) translateZ(210px);
+    width: 136px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-offer-marquee__track {
+    animation: none;
+  }
+
+  .milestone-orbit__viewport {
+    height: auto;
+    overflow: visible;
+    perspective: none;
+  }
+
+  .milestone-orbit__ring {
+    animation: none;
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    height: auto;
+    left: auto;
+    position: relative;
+    top: auto;
+    transform: none;
+    width: 100%;
+  }
+
+  .milestone-orbit__card {
+    height: auto;
+    left: auto;
+    min-height: 118px;
+    position: relative;
+    top: auto;
+    transform: none;
+    width: auto;
+  }
+}
