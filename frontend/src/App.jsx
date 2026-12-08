@@ -38,7 +38,6 @@ import MyProjects from './pages/student/MyProjects';
 import StudentProjectDetail from './pages/student/StudentProjectDetail';
 import StudentPayments from './pages/student/StudentPayments';
 import ProjectDocuments from './pages/student/ProjectDocuments';
-import ResourceCenter from './pages/student/ResourceCenter';
 import StudentProfile from './pages/student/StudentProfile';
 
 function ProtectedRoute({ children, allowedRole }) {
@@ -155,7 +154,6 @@ export default function App() {
                       <Route path="projects/:id" element={<StudentProjectDetail />} />
                       <Route path="payments" element={<StudentPayments />} />
                       <Route path="documents" element={<ProjectDocuments />} />
-                      <Route path="resources" element={<ResourceCenter />} />
                       <Route path="profile" element={<StudentProfile />} />
                       <Route path="*" element={<Navigate to="/student/dashboard" replace />} />
                     </Routes>

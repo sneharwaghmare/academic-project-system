@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const api = axios.create({
-  baseURL: '/api'
+  baseURL: 'https://api.projectidea.in/api'
 });
 
 // Request interceptor to attach JWT token

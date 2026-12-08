@@ -5,7 +5,7 @@ import StatusBadge from '../../components/StatusBadge';
 import ProgressBar from '../../components/ProgressBar';
 import {
   FolderKanban, CheckCircle2, Clock, IndianRupee,
-  PlusCircle, BookOpen, FileText, ArrowRight, Bell,
+  PlusCircle, FileText, ArrowRight, Bell,
   Calendar, ShieldCheck, ChevronRight, Sparkles, TrendingUp
 } from 'lucide-react';
 
@@ -115,13 +115,6 @@ export default function StudentDashboard() {
           >
             <PlusCircle className="w-4 h-4" />
             <span>New Project</span>
-          </Link>
-          <Link
-            to="/student/resources"
-            className="px-4 py-2.5 bg-white/10 hover:bg-white/20 text-white rounded-xl text-xs font-semibold backdrop-blur-md border border-white/10 transition flex items-center gap-1.5"
-          >
-            <BookOpen className="w-4 h-4 text-blue-300" />
-            <span>Templates</span>
           </Link>
         </div>
       </div>
@@ -256,23 +249,6 @@ export default function StudentDashboard() {
             </div>
           </div>
 
-          {/* Academic Resource Downloads Shortcut (SRS 3.7) */}
-          <div className="bg-gradient-to-br from-indigo-50/80 via-blue-50/50 to-white rounded-3xl border border-indigo-200/80 p-5 shadow-2xs text-xs">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center mb-3.5 shadow-md shadow-blue-500/20">
-              <BookOpen className="w-5 h-5" />
-            </div>
-            <h4 className="font-bold text-slate-900 text-sm tracking-tight">Thesis & Paper Template Center</h4>
-            <p className="text-slate-600 text-xs mt-1.5 leading-relaxed">
-              Download approved DOCX and PDF formats for Project Reports, Certificates, Declarations, and IEEE Manuscripts.
-            </p>
-            <Link
-              to="/student/resources"
-              className="mt-4 inline-flex items-center gap-1.5 px-4 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white rounded-xl text-xs font-bold transition shadow-sm"
-            >
-              <span>Explore Resource Center</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
         </div>
       </div>
     </div>

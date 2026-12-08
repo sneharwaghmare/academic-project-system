@@ -149,13 +149,6 @@ export default function ManagerLogin() {
               )}
             </button>
           </form>
-
-          <div className="mt-6 pt-5 border-t border-slate-100 text-center text-xs text-slate-600">
-            Need a manager account?{' '}
-            <Link to="/manager/register" className="font-bold text-blue-600 hover:text-blue-700 transition">
-              Register with a manager code
-            </Link>
-          </div>
         </div>
 
         <div className="mt-6 text-center">

@@ -48,7 +48,6 @@ export default function Sidebar({ isOpen, onClose }) {
     { to: '/student/my-projects', label: 'My Projects', icon: FolderKanban },
     { to: '/student/payments', label: 'Payments & UPI', icon: CreditCard },
     { to: '/student/documents', label: 'Project Documents', icon: FileText },
-    { to: '/student/resources', label: 'Thesis & Paper Templates', icon: BookOpen },
     { to: '/student/profile', label: 'My Profile', icon: User }
   ];
 

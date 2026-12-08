@@ -1,11 +1,11 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useNotification } from '../../context/NotificationContext';
 import api from '../../services/api';
 import {
   FolderKanban, Users, Plus, Trash2, ArrowRight,
-  Calendar, CheckCircle2, AlertCircle, Info, Sparkles
+  Calendar, CheckCircle2, AlertCircle, Sparkles
 } from 'lucide-react';
 
 const CATEGORY_OPTIONS = [
@@ -24,6 +24,7 @@ export default function ProjectRegister() {
   const { user } = useAuth();
   const { showToast } = useNotification();
   const navigate = useNavigate();
+  const draftKey = `student-project-draft-${user?.id || 'guest'}`;
 
   const [formData, setFormData] = useState({
     project_name: '',
@@ -53,6 +54,42 @@ export default function ProjectRegister() {
   const [isReviewStep, setIsReviewStep] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
+  const [draftLoaded, setDraftLoaded] = useState(false);
+  const [draftSaved, setDraftSaved] = useState(false);
+
+  useEffect(() => {
+    try {
+      const savedDraft = localStorage.getItem(draftKey);
+      if (savedDraft) {
+        const draft = JSON.parse(savedDraft);
+        if (draft.formData) setFormData(draft.formData);
+        if (Array.isArray(draft.teamMembers) && draft.teamMembers.length > 0) {
+          setTeamMembers(draft.teamMembers);
+        }
+        if (typeof draft.isReviewStep === 'boolean') {
+          setIsReviewStep(draft.isReviewStep);
+        }
+      }
+    } catch (err) {
+      console.error('Error restoring project draft:', err);
+    } finally {
+      setDraftLoaded(true);
+    }
+  }, [draftKey]);
+
+  useEffect(() => {
+    if (!draftLoaded) return;
+
+    localStorage.setItem(draftKey, JSON.stringify({
+      formData,
+      teamMembers,
+      isReviewStep
+    }));
+    setDraftSaved(true);
+
+    const timer = window.setTimeout(() => setDraftSaved(false), 1800);
+    return () => window.clearTimeout(timer);
+  }, [draftKey, draftLoaded, formData, teamMembers, isReviewStep]);
 
   const handleInputChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -153,6 +190,7 @@ export default function ProjectRegister() {
       });
 
       if (res.data.success) {
+        localStorage.removeItem(draftKey);
         showToast(res.data.message);
         navigate('/student/my-projects');
       }
@@ -169,6 +207,9 @@ export default function ProjectRegister() {
       {/* Header */}
       <div>
         <h2 className="text-xl font-bold text-slate-800 tracking-tight">Academic Project Registration Form</h2>
+        {draftSaved && (
+          <p className="mt-1 text-[11px] font-semibold text-emerald-600">Draft saved automatically</p>
+        )}
         {/* <p className="text-xs text-slate-500">
           SRS v1.0 Section 3.2 - Submit technical project proposal and team composition for Manager review
         </p> */}
@@ -181,19 +222,9 @@ export default function ProjectRegister() {
         </div>
       )}
 
-      {/* Review Confirmation Step (SRS Business Rule #4: Student must review information before submission) */}
+      {/* Review Confirmation Step */}
       {isReviewStep ? (
         <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
-          <div className="bg-blue-50 border border-blue-200 p-4 rounded-2xl flex items-start gap-3">
-            <Info className="w-5 h-5 text-blue-600 shrink-0 mt-0.5" />
-            <div>
-              <h4 className="font-bold text-xs text-blue-900">SRS Business Rule #4: Verification Before Submission</h4>
-              <p className="text-[11px] text-blue-700 mt-0.5">
-                Please verify all entered details. Once submitted, project details cannot be changed freely while pending manager review (SRS Rule #6).
-              </p>
-            </div>
-          </div>
-
           <div className="space-y-4 text-xs">
             <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-3">
               <div>
